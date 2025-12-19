@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Super Cookie Clicker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f5deb3;
+        }
+        #cookie {
+            font-size: 150px;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        #cookie:active {
+            transform: scale(0.9);
+        }
+        .shop {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Super Cookie Clicker</h1>
+    <h2>Cookies: <span id="cookieCount">0</span></h2>
+
+    <div id="cookie">🍪</div>
+
+    <div class="shop">
+        <h3>Shop</h3>
+        <button onclick="buyCursor()">Buy Cursor (Cost: <span id='cursorCost'>15</span>)</button>
+        <button onclick="buyGrandma()">Buy Grandma (Cost: <span id='grandmaCost'>100</span>)</button>
+    </div>
+
+    <script>
+        let cookies = 0;
+        let cps = 0;
+
+        let cursorCount = 0;
+        let grandmaCount = 0;
+
+        let cursorCost = 15;
+        let grandmaCost = 100;
+
+        const cookieDisplay = document.getElementById("cookieCount");
+        const cursorCostDisplay = document.getElementById("cursorCost");
+        const grandmaCostDisplay = document.getElementById("grandmaCost");
+
+        document.getElementById("cookie").onclick = function () {
+            cookies++;
+            updateDisplay();
+        };
+
+        function buyCursor() {
+            if (cookies >= cursorCost) {
+                cookies -= cursorCost;
+                cursorCount++;
+                cps += 1;
+                cursorCost = Math.floor(cursorCost * 1.15);
+                cursorCostDisplay.textContent = cursorCost;
+                updateDisplay();
+            }
+        }
+
+        function buyGrandma() {
+            if (cookies >= grandmaCost) {
+                cookies -= grandmaCost;
+                grandmaCount++;
+                cps += 5;
+                grandmaCost = Math.floor(grandmaCost * 1.15);
+                grandmaCostDisplay.textContent = grandmaCost;
+                updateDisplay();
+            }
+        }
+
+        function updateDisplay() {
+            cookieDisplay.textContent = cookies;
+        }
+
+        setInterval(() => {
+            cookies += cps;
+            updateDisplay();
+        }, 1000);
+    </script>
+
+</body>
+</html>
